@@ -82,7 +82,9 @@ test("owner menu create, exact money, public update, lost-response replay and ar
   const edit = page.locator("section.panel").filter({ has: page.getByRole("heading", { name: "Edit dish", exact: true }) });
   await edit.getByLabel("Price in INR").fill("275.00");
   await edit.getByLabel("Available", { exact: true }).uncheck();
+  const priceUpdated = page.waitForResponse(r => r.url().includes("/menu/items/") && r.request().method() === "PATCH");
   await edit.getByRole("button", { name: "Save changes" }).click();
+  expect((await priceUpdated).status()).toBe(200);
   await expect(edit.getByLabel("Price in INR")).toHaveValue("275.00");
   const guest = await browser.newContext();
   const publicPage = await guest.newPage();
@@ -102,7 +104,10 @@ test("owner menu create, exact money, public update, lost-response replay and ar
   await publicPage.getByLabel("Search dishes").fill(dishName);
   await expect(publicPage.getByText("No dishes match your search.")).toBeVisible();
   await page.getByLabel("Archived dish", { exact: true }).uncheck();
+  const dishRestored = page.waitForResponse(r => r.url().includes("/menu/items/") && r.request().method() === "PATCH");
   await page.locator("section.panel").filter({ has: page.getByRole("heading", { name: "Edit dish", exact: true }) }).getByRole("button", { name: "Save changes" }).click();
+  expect((await dishRestored).status()).toBe(200);
+  await expect(page.getByRole("combobox", { name: "Choose dish to edit", exact: true }).locator("option:checked")).toHaveText(dishName);
   await page.screenshot({ path: info.outputPath("staff-menu.png"), fullPage: true });
   await noOverflow(page);
   await guest.close();
@@ -128,7 +133,9 @@ test("manager settings persistence, dated hours, stale conflict and kitchen deni
   await other.goto("/staff/settings");
   await other.getByRole("combobox", { name: "Choose area", exact: true }).selectOption({ label: areaName });
   await page.getByLabel("Area display order").fill("45");
+  const areaUpdated = page.waitForResponse(r => r.url().includes("/areas/") && r.request().method() === "PATCH");
   await area.getByRole("button", { name: "Save changes" }).click();
+  expect((await areaUpdated).status()).toBe(200);
   await expect(page.getByLabel("Area display order")).toHaveValue("45");
   await other.getByLabel("Area display order").fill("55");
   const otherArea = other.locator("section.panel").filter({ has: other.getByRole("heading", { name: "Dining areas", exact: true }) });
@@ -142,7 +149,10 @@ test("manager settings persistence, dated hours, stale conflict and kitchen deni
   await tables.getByLabel("Table label").fill(`X-${info.project.name}`);
   await tables.getByRole("combobox", { name: "Dining area", exact: true }).selectOption({ label: areaName });
   await tables.getByLabel("Guest capacity").fill("3");
+  const tableCreated = page.waitForResponse(r => r.url().endsWith("/tables") && r.request().method() === "POST");
   await tables.getByRole("button", { name: "Save changes" }).click();
+  expect((await tableCreated).status()).toBe(201);
+  await expect(page.getByRole("combobox", { name: "Choose table", exact: true }).locator("option").filter({ hasText: `X-${info.project.name} · 3 seats` })).toHaveCount(1);
   const dates = { desktop: "2027-10-01", tablet: "2027-10-02", mobile: "2027-10-03" };
   const localDate = dates[info.project.name as keyof typeof dates];
   const exception = page.locator("section.panel").filter({ has: page.getByRole("heading", { name: "Dated closures and replacement hours", exact: true }) });
