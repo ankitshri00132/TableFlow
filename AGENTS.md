@@ -43,4 +43,24 @@ Use secure maintained session/auth patterns (cookie/CSRF or equivalent), backend
 
 ## Test commands
 
-Not defined yet because code has not been initialized. In M1, select package manager, record exact supported commands in README and this section, and wire CI. Expected checks: backend Ruff/Pytest with real integration DB, frontend lint/typecheck/build, Playwright smoke, migration from empty DB. Do not invent a passing test result or run an unreviewed migration on a live database.
+M1 uses uv 0.14.0 / Python 3.14.11 and npm 11.21.3 / Node 26.15.1. Run from the repository root. On Windows use npm.cmd; on macOS/Linux use npm. Setup and environment instructions are in README.md.
+
+```text
+uv sync --project backend --frozen
+uv run --frozen --project backend ruff check backend scripts
+uv run --frozen --project backend ruff format --check backend scripts
+uv run --frozen --project backend mypy --config-file backend/pyproject.toml backend/app
+uv run --frozen --project backend pytest backend/tests/unit
+docker compose --profile test up -d --wait db-test
+uv run --frozen --project backend pytest backend/tests/integration
+npm.cmd --prefix frontend ci --strict-peer-deps
+npm.cmd --prefix frontend run lint
+npm.cmd --prefix frontend run typecheck
+npm.cmd --prefix frontend run build
+npm.cmd --prefix frontend exec -- playwright install chromium
+npm.cmd --prefix frontend run test:e2e
+uv run --frozen --project backend alembic -c backend/alembic.ini upgrade head
+uv run --frozen --project backend alembic -c backend/alembic.ini check
+```
+
+Integration/browser tests require a distinct localhost tableflow_test database and use generated schemas; never substitute SQLite or weaken scope guards. The initial migration and rollback/reapplication are exercised against fresh disposable schemas. Normal shutdown preserves volumes. Do not invent passing results or run an unreviewed migration on a live database. CI is configured locally; remote runs, commits, pushes and deployment still require owner authorization.

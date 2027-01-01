@@ -1,0 +1,38 @@
+name: tableflow
+
+x-postgres: &postgres
+  image: postgres:18.7@sha256:6ffe8a1f493d046f17c6ba72238347d9b9c63bf90d1dd385ecee394942eaf8bc
+  healthcheck:
+    test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+    interval: 2s
+    timeout: 5s
+    retries: 30
+  security_opt:
+    - no-new-privileges:true
+
+services:
+  db:
+    <<: *postgres
+    environment:
+      POSTGRES_USER: tableflow
+      POSTGRES_DB: tableflow
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run scripts/init_env.py first}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - dev-data:/var/lib/postgresql
+  db-test:
+    <<: *postgres
+    profiles: [test]
+    environment:
+      POSTGRES_USER: tableflow_test
+      POSTGRES_DB: tableflow_test
+      POSTGRES_PASSWORD: ${TEST_POSTGRES_PASSWORD:?Run scripts/init_env.py first}
+    ports:
+      - "127.0.0.1:${TEST_POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - test-data:/var/lib/postgresql
+
+volumes:
+  dev-data:
+  test-data:

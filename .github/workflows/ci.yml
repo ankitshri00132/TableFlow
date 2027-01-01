@@ -1,0 +1,70 @@
+name: M1 checks
+
+on:
+  pull_request:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  foundation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      UV_HTTP_TIMEOUT: "120"
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.14.0"
+          python-version: "3.14.11"
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+      - name: Install locked dependencies
+        run: |
+          uv sync --project backend --frozen
+          npm --prefix frontend ci --strict-peer-deps
+      - name: Initialize local configuration and PostgreSQL
+        run: |
+          uv run --frozen --project backend python scripts/init_env.py
+          docker compose --profile test config --quiet
+          docker compose --profile test up -d --wait db db-test
+      - name: Migrate empty development database
+        run: |
+          uv run --frozen --project backend alembic -c backend/alembic.ini upgrade head
+          uv run --frozen --project backend alembic -c backend/alembic.ini check
+      - name: Backend quality and real PostgreSQL tests
+        run: |
+          uv run --frozen --project backend ruff check backend scripts
+          uv run --frozen --project backend ruff format --check backend scripts
+          uv run --frozen --project backend mypy --config-file backend/pyproject.toml backend/app
+          uv run --frozen --project backend pytest backend/tests/unit backend/tests/integration
+      - name: Frontend quality and build
+        run: |
+          npm --prefix frontend run lint
+          npm --prefix frontend run typecheck
+          npm --prefix frontend run build
+      - name: Browser smoke against production build
+        run: |
+          npm --prefix frontend exec -- playwright install --with-deps chromium
+          npm --prefix frontend run test:e2e
+      - name: Dependency audits
+        run: |
+          mkdir -p .local
+          uv export --project backend --frozen --no-hashes --no-emit-project --output-file .local/audit-requirements.txt --quiet
+          uv run --frozen --project backend pip-audit -r .local/audit-requirements.txt --no-deps --disable-pip --progress-spinner off
+          npm --prefix frontend audit
+      - name: Verify lockfiles were unchanged
+        run: git diff --exit-code -- backend/uv.lock frontend/package-lock.json
+      - name: Stop local services without deleting data
+        if: always()
+        run: docker compose --profile test stop

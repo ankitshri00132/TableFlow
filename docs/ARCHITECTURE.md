@@ -2,6 +2,20 @@
 
 This is a pre-development HLD/LLD starting point, not an implemented system. Follow PRODUCT.md policies and DESIGN.md user journeys. Confirm the exact authentication library/strategy, migration approach and dependency versions in M1 before writing features.
 
+## M1 implementation boundary (2026-12-31)
+
+M0 baseline and M1 scope are approved. The foundation implements only public identity, protected staff identity, owner-only branch access checking, server-side sessions, CSRF, throttling and identity/scope persistence. The domains below remain proposals for later milestones. Current commands/evidence are in README.md and STATUS.md; exact selections are in [m1-dependencies.md](decisions/m1-dependencies.md).
+
+Next.js forwards `/api/v1/*` through a server route that reads BACKEND_URL at request time, permits only GET/POST, limits forwarded mutation bodies to 8 KiB, forwards only required headers and disables caching. FastAPI enforces authorization independently. No CORS credentials or browser local-storage tokens are used. Secrets remain server-side.
+
+StaffSession stores token/CSRF hashes, optional user ID, creation/expiry and revocation. Anonymous 15-minute sessions bind pre-login CSRF; login revokes the prior session and issues a new eight-hour authenticated session. GET `/api/v1/auth/csrf` rotates the session-bound CSRF token without extending session expiry. Unsafe requests require the exact configured Origin and token. The UI fetches a fresh CSRF token before each mutation; concurrent tabs may need to retry after token rotation.
+
+Protected reads recheck active user, organization, membership, branch and explicit branch grant. Owner does not implicitly bypass branch grants. The role prototype includes owner/kitchen only; other roles require future migrations and approved workflows. Composite foreign keys on membership_branch enforce organization consistency in PostgreSQL.
+
+Login attempts use hashed normalized-email and peer-address buckets, serialized by deterministic row-lock order. Counts commit even when authentication fails. Password hashing/verification is outside database locks. The local API forwarding server shares one peer-address bucket; deployment/client-IP design is deferred.
+
+`0001_foundation` contains organizations, branches, users, memberships, membership_branch, staff_sessions and login_throttles only. The app never creates tables automatically. Readiness checks DB connectivity and the M1 revision; liveness is independent of DB. Expiry/revocation is enforced on access; physical cleanup/retention and full security audit operations are not implemented.
+
 ## 1. Stack and deployment shape
 
 - Frontend: a single Next.js/TypeScript app with public, staff and secure guest-management route groups; responsive UI. Keep server and client responsibilities clear.
@@ -33,7 +47,6 @@ Proposed structure (the agent creates it during M1, not now):
 ```text
 tableflow/
   AGENTS.md
-  CLAUDE.md
   README.md
   STATUS.md
   docs/

@@ -6,6 +6,21 @@ Build a genuine restaurant brand site and an operationally efficient staff works
 
 ## Public routes
 
+M1 owner-approved identity: Juniper Table, Asia/Kolkata, cream/forest UI. Only `/`, `/staff/login` and the minimal `/staff` prototype are implemented. The full screen inventory below remains future work. M1 uses original CSS artwork and system fonts, with no external imagery or font requests.
+
+| M1 token | Value |
+| --- | --- |
+| Cream background | #f6f3e9 |
+| Forest / primary action | #173e32 |
+| Body text | #24342c |
+| Secondary text | #536459 |
+| Paper panels | #fffef8 |
+| Borders | #d4d9cd |
+| Error text | #8a2525 |
+| Focus outline | #aa6316 |
+
+M1 includes a skip link, visible keyboard focus, explicit form labels/autocomplete, status/error announcements, disabled pending actions and 48px form controls/buttons. Browser smoke checks 1440px, 820px and 390px layouts; this is not a full accessibility certification.
+
 | Route | Layout and required behavior |
 | --- | --- |
 | / | Hero, restaurant intro, cuisine, hours, location, menu and Reserve CTA |
