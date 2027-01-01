@@ -36,7 +36,7 @@ export default function Login() {
           <input id="password" name="password" type="password" autoComplete="current-password" required maxLength={128} />
           <button className="button" disabled={busy} type="submit">{busy ? "Signing in…" : "Sign in"}</button>
         </form>
-        <p className="auth-note">Staff accounts are provisioned by the owner. Contact the owner if you need access.<br />M1 foundation prototype · Fictional staff data only.</p>
+        <p className="auth-note">Staff accounts are provisioned by the owner. Contact the owner if you need access.<br />Fictional staff data only.</p>
       </section>
     </main>
   );

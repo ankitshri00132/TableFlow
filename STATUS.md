@@ -1,5 +1,45 @@
 # Actual project status
 
+## M2 manually accepted; final local gates passed — 2027-01-01
+
+Owner authorized M2 with D1–D10 amendments on `feature/m2-restaurant-configuration`, based on exact accepted M1 commit `f9e72f86232fa9b5a2d6821667a373b47a444375`. Original proposal preserved byte-for-byte; separate [M2 implementation record](docs/decisions/m2-restaurant-configuration-implemented.md) contains approved scope and evolving evidence. Owner separately approved the exact 28-dish/table/photo seed manifest. Entire booking-policy configuration is deferred to M3; no deposit/cutoff/duration/buffer/hold/grace values approved.
+
+Implemented scoped profiles, dining setup, weekly/dated schedules, menu CRUD/public projections, Manager permissions, transactional audit/replay/version checks, explicit non-overwriting seed and responsive public/staff screens with three locally licensed sample photos. **Owner manually accepted M2 and final local pre-commit gates passed; the reviewed feature-branch commit, normal push, PR and CI verification are authorized.** Commit/PR/CI outcomes are reported against the resulting commit in the PR and final handoff. No merge, branch deletion, deployment or M3 is authorized.
+
+Final verified gates: backend **61 passed** (23 unit + 38 real PostgreSQL integration, all M1 cases retained); frontend unit **2 passed**; production Chromium browser suite **24 passed** (desktop/tablet/mobile, including all 9 M1 cases). Ruff lint/format, strict mypy (29 source files), frontend lint/typecheck/build and diff whitespace checks pass. M1 migration and both lockfiles unchanged; original proposal SHA-256 unchanged. Reviewed new migration passes disposable empty/populated-M1 upgrades, metadata checks and rollback/reapply with Manager downgrade guard. Synthetic screenshots inspected at all three sizes. Full commands/results/failures/limitations, photo licenses, [migration SQL](docs/decisions/m2-migration-review.sql), seed manifest and demo steps are in the implementation record/README.
+
+Initial DB service/cached-browser path issues, test-module naming, a test-throttle setup error and browser selector/save-wait issues were corrected; no test/security guards weakened and no unresolved functional failure remains. At the initial M2 implementation review, development target `127.0.0.1:5432/tableflow` was unavailable and unchanged; its later authorized rollout is recorded next. Fresh dependency installation/audit, clean-source reinstall and remote CI were not rerun for M2. Node module-detection and Playwright color-environment warnings remain harmless and unsuppressed. The Historical M1 section preserves earlier evidence separately.
+
+### Manual acceptance and final pre-commit evidence
+
+Owner confirmed public home/menu/location, all six categories, supplied dietary labels, filters/search and daily lunch/dinner including Sunday; Owner access; Manager menu/setup/hours access with profile/Owner-check denial; Kitchen denial; stale-edit conflict; public price/availability persistence and restoration; table capacity 4→5→4; archive/restore; and 2027-01-10 closure display/deactivation with retained Inactive record. This is owner-reported manual acceptance, distinct from automated tests.
+
+Final existing-checkout checks: Ruff lint/format (40 files), strict mypy (29 source files), **61 backend tests passed in 83.26s**, frontend lint/typecheck/build, **2 frontend unit tests**, **24 browser cases (1.2m)** all passed. Frozen locked Python audit: **68 dependencies, zero known vulnerabilities**; npm audit: **zero vulnerabilities**, both exit 0 with no suppression or dependency changes. Initial sandbox audit network access failed; elevated authorized retry succeeded.
+
+Clean-source verification `.local/clean-check-a7b0aed2` **passed, exit 0**: fresh frozen Python/npm installs, separate new databases/Compose project, migrations/metadata, all quality checks, **61 backend + 2 frontend unit + 24 browser tests**. Synthetic containers stopped; volumes preserved. Original lockfiles unchanged. Read-only development snapshots before/after confirmed existing identity/grants/configuration/audit/replay data, inactive dated closure and `.env` unchanged. Original proposal unchanged and included in the reviewed 59-file staging list; private/generated files and actual `.env` secret values absent. No genuine M2 source issue required correction; no guards weakened. Detailed commands/results and limitations are in the separate implementation report. No required local gate remains failing or skipped.
+
+### Initial M2 PR and scoped CI follow-up
+
+Authorized commit `9d5d75cbd5aeeff0183e7fef7f2be2b948808fc7` was normally pushed to the feature branch; [PR #1](https://github.com/ankitshri00132/TableFlow/pull/1) targets main and remains unmerged. Original proposal bytes were verified in the commit. Initial PR CI [53150335677](https://github.com/ankitshri00132/TableFlow/actions/runs/53150335677) **passed all gates**. Initial push CI [53150265304](https://github.com/ankitshri00132/TableFlow/actions/runs/53150265304) **failed one mobile browser case** (23 passed) waiting for a table option; backend/build passed and subsequent audit/lockfile steps were skipped in that failed run.
+
+The test did not await successful table persistence before starting the next form mutation/reload. Test-only follow-up adds explicit successful-response and persisted-option waits for sequential table/area/dish saves, retaining all assertions and timeout/retry/security settings. No application/schema/dependency change. Local lint/typecheck, **2 unit tests and 24 browser cases (1.1m) passed**, exit 0, after the complete correction; updated-head CI outcomes are reported in the PR/final handoff. Development data/`.env` and manual review history remain unchanged. No merge/deploy/M3.
+
+### Authorized existing development rollout — 2027-01-01
+
+After that original verification, the owner explicitly approved the reviewed forward migration and approved fictional seed on the existing local development DB only. Verified actual Alembic SQL matches the reviewed offline SQL; original proposal hash unchanged. Started the existing `db` container with `docker compose start --wait db`, preserving `.env` and `tableflow_dev-data`. Confirmed exact target `127.0.0.1:5432/tableflow`, public schema, revision `0001_foundation`, one org/branch and existing Owner/Kitchen accounts with two explicit grants.
+
+Created and verified ignored backup `.local/m2-development-20270101T131251Z/tableflow-before-m2.dump` (16,679 bytes; SHA-256 `a83f117399d7304aaa4c0486fac804c8bae2a2378dfa10ce0a1b274f8aa25c64`). TOC includes all M1 table/data entries; full archive decode passed without executing restore SQL. Applied `upgrade 0002_configuration` and Alembic metadata check: both exit 0. All seven original identity/scope/auth tables matched pre-migration row-count/fingerprint evidence; no credentials displayed. No downgrade/reset/database or volume recreation.
+
+Official `seed-configuration` exited 0 and exact approved fields were verified: 1 profile, 14 weekly periods, 2 areas, 12 tables/42 seats, 6 categories, 28 dishes, 50 seed audit events, no exceptions/policy records. Second invocation exited 0 with all configuration/audit rows unchanged. Owner privately completed `seed-manager`; active Manager role and explicit branch grant verified without reading/displaying the password. Original Owner/Kitchen account/grant records and `.env` remain unchanged. Metadata check passed again afterward.
+
+Backend and existing frontend production build are running at `http://127.0.0.1:8000` / **http://localhost:3000**. Read-only development smoke: 11 page/health/photo endpoints returned 200; proxied API has approved menu/hours; unauthenticated settings API returns 401. These development operations are separate from the earlier isolated 61 + 2 + 24 test results; no fresh browser/auth suite against development or owner acceptance is claimed. Full backup/migration/provisioning evidence, exact URLs/manual steps and ignored log paths are in the separate implementation record. Stopped for owner review; no external action or M3.
+
+## Historical M1 status and evidence
+
+### Verified M1 remote outcome
+
+GitHub's commit workflow API confirms accepted M1 commit `f9e72f86232fa9b5a2d6821667a373b47a444375` passed push workflow **M1 checks**, run **1**, conclusion **success**: [Actions run 53070283395](https://github.com/ankitshri00132/TableFlow/actions/runs/53070283395). This supersedes the historical pending-remote wording in the pre-commit record below.
+
 Updated: 2027-01-01. **M1 manually verified and accepted by the owner; final pre-commit review passed.** Owner explicitly authorized the reviewed M1 commit, normal push to the existing GitHub repository and GitHub Actions verification. Deployment, live integrations and later milestones remain unauthorized. Commit/push/remote CI outcomes are pending at the time this pre-commit record is written and will be reported against the resulting commit.
 
 - M0: Product baseline approved by owner on 2026-12-31. Future business policies still require separate approval.

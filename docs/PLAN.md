@@ -6,7 +6,7 @@ Do not execute multiple milestones in one prompt. Complete the current milestone
 | --- | --- |
 | M0 Product review | Review PRODUCT.md §19, resolve default policies, choose fictional branding, approve scope |
 | M1 Foundation | Git repo skeleton Next.js + FastAPI + PostgreSQL Compose, migrations, test fixture, CI, two public/authorized routes, login/role prototype. Clean-clone setup and checks run. No other feature |
-| M2 Branch/menu | Seed one org/branch, areas/tables/hours/policy and public site/menu, protected menu/config UI. Scope tests, price snapshots planned |
+| M2 Branch/menu | Owner-approved amendment: reuse one org/branch; profile, areas/tables, weekly/dated hours and public site/menu; protected Owner/Manager configuration, audit/replay/version checks, approved 28-dish local-photo seed. Entire booking-policy configuration deferred to M3. Scope tests; order price snapshots remain M6. See M2 implementation record for verified progress |
 | M3 Reservation | Service-hour check, smallest-fit atomic hold/expiry and host booking views (fake no-payment policy for local flow only); direct conflict/retry/expiry tests. Public paid reservation cannot confirm without payment once M4 enabled |
 | M4 Deposit and refund | Fake adapter + sandbox provider with signed/webhook handling, manage/cancel and 24h policy. Late/duplicate/invalid capture/refund tests, receipt and guest confirmation |
 | M5 Floor/dining | Check-in/seat, walk-in, allocation transfer, table status/session close. Session duplication/move/overrun tests |
@@ -17,6 +17,8 @@ Do not execute multiple milestones in one prompt. Complete the current milestone
 | M10 Future only | Same-owner multi-branch, tenant SaaS or read-only AI assistant, each explicitly separately approved |
 
 At 10–15 hr/week, roughly 12–16 weeks for M1–M9 learning-first; estimate not deadline. M1 and M3/M4 should be small, reviewable slices. Build minimal complete flow; defer additional modules and widgets if behind.
+
+M2 authorization is recorded in [m2-restaurant-configuration-implemented.md](decisions/m2-restaurant-configuration-implemented.md). The original M2 proposal is immutable historical planning. M3 must first obtain explicit approval of booking-policy values/configuration and operational rules; M2 does not approve deposit, cancellation cutoff, duration, buffer, hold or grace values. Each milestone needs an approved immutable proposal, a separate feature branch and a separate `-implemented.md` evidence record before owner review/merge.
 
 ## Issue template
 

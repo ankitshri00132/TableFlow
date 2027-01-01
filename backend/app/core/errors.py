@@ -18,7 +18,13 @@ def error_response(request: Request, status: int, code: str, message: str) -> JS
 
 async def http_error(request: Request, exc: Exception) -> JSONResponse:
     assert isinstance(exc, HTTPException)
-    codes = {401: "unauthenticated", 403: "forbidden", 404: "not_found", 429: "rate_limited"}
+    codes = {
+        401: "unauthenticated",
+        403: "forbidden",
+        404: "not_found",
+        409: "configuration_conflict",
+        429: "rate_limited",
+    }
     response = error_response(
         request, exc.status_code, codes.get(exc.status_code, "error"), str(exc.detail)
     )

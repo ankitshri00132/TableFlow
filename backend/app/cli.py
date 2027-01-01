@@ -2,7 +2,6 @@
 
 import argparse
 from getpass import getpass
-from uuid import UUID
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session, sessionmaker
@@ -11,10 +10,9 @@ from app.core.config import Settings
 from app.core.db import session_factory
 from app.core.security import passwords
 from app.modules.identity.models import BranchGrant, Membership, User
+from app.modules.organization.constants import BRANCH_ID as BRANCH_ID
+from app.modules.organization.constants import ORG_ID as ORG_ID
 from app.modules.organization.models import Branch, Organization
-
-ORG_ID = UUID("9b31121c-83ae-47ae-a48d-9818f10611b1")
-BRANCH_ID = UUID("378781f3-73b3-4548-b913-f3470f9d06de")
 
 
 def seed(factory: sessionmaker[Session], credentials: dict[str, str]) -> None:
@@ -50,14 +48,20 @@ def seed(factory: sessionmaker[Session], credentials: dict[str, str]) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["seed-dev"])
-    parser.parse_args()
+    parser.add_argument("command", choices=["seed-dev", "seed-manager", "seed-configuration"])
+    args = parser.parse_args()
     settings = Settings()
     if settings.app_env != "development":
         raise SystemExit("seed-dev is permitted only in development.")
     factory = session_factory(settings)
+    if args.command == "seed-configuration":
+        from app.modules.configuration.seed import seed_configuration
+
+        seed_configuration(factory, environment=settings.app_env)
+        print("Approved fictional configuration ready. Existing records were preserved.")
+        return
     credentials: dict[str, str] = {}
-    for role in ("owner", "kitchen"):
+    for role in ("manager",) if args.command == "seed-manager" else ("owner", "kitchen"):
         with factory() as db:
             exists = db.scalar(
                 select(User.id).where(

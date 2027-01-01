@@ -4,7 +4,7 @@ export const dynamic = "force-dynamic";
 
 async function forward(request: NextRequest) {
   const headers = new Headers();
-  for (const key of ["cookie", "content-type", "origin", "x-csrf-token", "sec-fetch-site"]) {
+  for (const key of ["cookie", "content-type", "origin", "x-csrf-token", "sec-fetch-site", "idempotency-key"]) {
     const value = request.headers.get(key);
     if (value) headers.set(key, value);
   }
@@ -53,3 +53,4 @@ async function forward(request: NextRequest) {
 
 export const GET = forward;
 export const POST = forward;
+export const PATCH = forward;
