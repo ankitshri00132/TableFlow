@@ -126,6 +126,8 @@ A guest should never pay without seeing the restaurant, reservation time, exact 
 
 # 6. Reservation policy and the complete guest journey
 
+**M2 owner amendment (2027-01-01):** Entire booking-policy configuration and execution are deferred to M3 or the applicable later milestone. The illustrative deposit, cutoff, dining duration, buffer, hold and grace values below remain unapproved. M2 creates no policy tables, references, APIs, settings UI, seed or associated acceptance tests. See the separate M2 implementation record for approved configuration scope.
+
 ## Proposed demo configuration (not final restaurant policy)
 
 | Policy | Illustrative default |

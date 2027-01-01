@@ -12,6 +12,7 @@ from starlette.responses import Response
 from app.core.config import Settings
 from app.core.db import session_factory
 from app.core.errors import error_response, http_error, validation_error
+from app.modules.configuration.routes import router as configuration_router
 from app.modules.identity.routes import router as identity_router
 
 
@@ -21,6 +22,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     application.state.settings = settings
     application.state.db = session_factory(settings)
     application.include_router(identity_router)
+    application.include_router(configuration_router)
     application.add_exception_handler(HTTPException, http_error)
     application.add_exception_handler(RequestValidationError, validation_error)
 
@@ -49,7 +51,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         try:
             with application.state.db() as db:
                 revision = db.execute(text("SELECT version_num FROM alembic_version")).scalar_one()
-            if revision != "0001_foundation":
+            if revision != "0002_configuration":
                 raise ValueError("Schema revision mismatch")
         except SQLAlchemyError, ValueError:
             return JSONResponse(status_code=503, content={"status": "not_ready"})

@@ -3,7 +3,11 @@ from sqlalchemy import create_engine, pool
 
 from app.core.config import Settings
 from app.core.db import Base
+from app.modules.catalog import models as catalog_models  # noqa: F401
+from app.modules.configuration import models as configuration_models_shared  # noqa: F401
+from app.modules.floor import models as floor_models  # noqa: F401
 from app.modules.identity import models as identity_models  # noqa: F401
+from app.modules.organization import configuration_models  # noqa: F401
 from app.modules.organization import models as organization_models  # noqa: F401
 
 target_metadata = Base.metadata

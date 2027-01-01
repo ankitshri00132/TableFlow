@@ -6,6 +6,10 @@ Build a genuine restaurant brand site and an operationally efficient staff works
 
 ## Public routes
 
+M2 approved screens extend the existing cream/forest identity: `/menu` with category/search, original fictional descriptions, integer-paise INR display, supplied labels/unavailability, three local licensed stock photographs and plate fallback; `/locations` with Noida text, visibly fictional contact placeholder, weekly/dated hours and Asia/Kolkata; home links/summaries read the same API. No working reserve/payment controls. Stock photos are explicitly illustrative, with accessible fallback and source/license credits.
+
+`/staff/menu` supports Owner/Manager category/item editing, order/price/tags/availability, local photo selection and safe archive/restore. `/staff/settings` supports Owner-only profile/contact plus Owner/Manager area/table and weekly/dated-hours setup. No booking-policy or staff-membership controls. Conflicts preserve unsaved fields until the user chooses to refresh; retryable submission reuses its key/payload. `/staff` retains identity/logout/owner check and adds permitted shortcuts. Keyboard labels, pending/error/empty states and responsive layouts remain required. See the separate M2 implementation record for actual browser evidence, not the historical screen inventory below.
+
 M1 owner-approved identity: Juniper Table, Asia/Kolkata, cream/forest UI. Only `/`, `/staff/login` and the minimal `/staff` prototype are implemented. The full screen inventory below remains future work. M1 uses original CSS artwork and system fonts, with no external imagery or font requests.
 
 | M1 token | Value |

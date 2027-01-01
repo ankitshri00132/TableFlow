@@ -18,6 +18,20 @@ Login attempts use hashed normalized-email and peer-address buckets, serialized 
 
 ## 1. Stack and deployment shape
 
+### Authorized M2 configuration implementation
+
+See the [M2 implementation record](decisions/m2-restaurant-configuration-implemented.md) for current verification status. No booking-policy configuration is included; all policy entities/contracts in the future design below remain deferred to M3 and unapproved.
+
+Configuration extends the existing modular monolith with catalog/floor setup models and a small shared configuration command service. Profiles and schedules are separate branch-owned aggregates so a populated M1 branch needs no invented data/backfill. Scoped composite FKs protect profile/menu/area/table/hour ownership. A reviewed forward revision `0002_configuration` adds these tables and the explicit `manager` membership role; existing users/sessions/grants and M1 revision remain intact. Readiness expects this new known head. No existing development data may be migrated until the owner separately approves its reviewed migration/target.
+
+Weekly intervals use one bounded, versioned JSONB schedule aggregate; dated exceptions have unique branch/local-date rows with bounded JSONB interval arrays. This replaces the proposal's individual hours/exception-interval rows: a schedule is validated and replaced as a unit under the same branch lock, has no interval-ID consumer in M2 and needs no cross-interval FK. Pydantic enforces local minute precision, same-day intervals and no overlap; DB enforces branch/date/aggregate uniqueness, version positivity and JSON array/closed-override shape. This is not a DB exclusion guarantee for bookings; allocation constraints belong to M3.
+
+Mutations lock session then branch, validate the current granted user/role/scope, check replay key/request hash and expected version, validate parent state, write resource/audit/replay in one transaction. Same-key/same-payload replay returns the saved result after current authorization; changed payload or stale edits return 409. No network call occurs under locks. Owner alone edits profile/contact; Owner/Manager manage menus/areas/tables/hours; Kitchen retains M1 access only. No implicit owner grant, generic role hierarchy bypass or staff administration API.
+
+GET/POST/PATCH configuration contracts are rooted at `/api/v1/branches/{branch_id}`: `/settings`, `/hours`, `/hours/exceptions`, `/areas`, `/tables`, `/menu/categories`, `/menu/items`. Collections use bounded GET/POST; resources use scoped GET/PATCH. Settings/hours initialize via version-0 PATCH. No DELETE, policy, allocation, payment or operational floor endpoints. `/public/branches`, `/public/branches/{slug}` and `/public/branches/{slug}/menu` project safe data only for the existing configured fictional branch ID; other organizations' duplicate slugs cannot leak. The M1 static `/public/info` contract remains for compatibility/DB-independent connectivity checks.
+
+Menu images are optional identifiers from a fixed local allowlist, with DB and API validation. No remote URL, upload or path traversal. Next forwarding adds PATCH and the selected Idempotency-Key header while retaining body/header/origin restrictions and no-store. Existing pinned packages/auth/test guards remain in use. Audit/replay cleanup and audit browsing are not implemented in M2.
+
 - Frontend: a single Next.js/TypeScript app with public, staff and secure guest-management route groups; responsive UI. Keep server and client responsibilities clear.
 - API: Python FastAPI with Pydantic models, SQLAlchemy 2 data access, Alembic migrations. Use one modular backend.
 - Database: PostgreSQL, local Docker Compose. Separate dev/test/staging databases and secrets. Use real PostgreSQL for booking and financial concurrency tests.

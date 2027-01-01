@@ -1,8 +1,8 @@
 # TableFlow · Juniper Table
 
-M1 foundation for one fictional restaurant and one branch. The public page connects to a FastAPI backend; fictional owner/kitchen accounts can sign in to a protected staff workspace and exercise backend role/branch checks. Asia/Kolkata is the approved branch timezone.
+TableFlow connects fictional Juniper Table's public restaurant site with a scoped staff workspace. M1 is accepted and its GitHub Actions run succeeded. M2 configuration on `feature/m2-restaurant-configuration` is manually accepted and final local gates passed; feature-branch commit/push/PR and CI verification are authorized. The existing local development migration/seed is complete. See the [implementation record](docs/decisions/m2-restaurant-configuration-implemented.md) for evidence and limitations; resulting commit/PR/CI outcomes are reported in the PR and final handoff. Asia/Kolkata remains the branch timezone. Merge, deployment and M3 require separate approval.
 
-M0 baseline and M1 scope are approved. Future booking, deposit, refund, tax and other business policies remain proposals. Reservations, menu management, payments, kitchen operations, reports, AI and multi-branch UI are not implemented. See [STATUS.md](STATUS.md) for actual evidence and limitations.
+M2 scope is approved for public menu/location, restaurant profile, dining setup and weekly/dated hours, Owner/Manager permissions and transactional configuration reliability. **Entire booking-policy configuration is deferred to M3**; deposits, cutoff, duration, buffers, holds and grace remain unapproved. Reservations, payments, ordering/kitchen operations, reports, AI and multi-branch UI remain unimplemented. Original proposals stay unchanged; approved decisions and implementation evidence live in separate `-implemented.md` records and STATUS.md.
 
 ## Prerequisites
 
@@ -20,9 +20,12 @@ On this checkout, the coding session downloaded the pinned tools without changin
 $env:PATH = (Join-Path $PWD '.tools/node-v26.15.1-win-x64') + ';' + (Join-Path $PWD '.tools/uv-package/bin') + ';' + $env:PATH
 $env:UV_PYTHON_INSTALL_DIR = Join-Path $PWD '.tools/python'
 $env:UV_CACHE_DIR = Join-Path $PWD '.local/uv-cache'
+$env:PLAYWRIGHT_BROWSERS_PATH = Join-Path $PWD '.local/pw-browsers'
 ```
 
 ## First setup
+
+The following is for a new empty local database. On an existing M1 checkout, preserve `.env`/volumes and stop before `upgrade head`: M2's forward migration requires separate owner review/approval for that development target. Isolated integration/browser tests can run without migrating development data.
 
 ```powershell
 uv sync --project backend --frozen
@@ -39,7 +42,14 @@ uv run --frozen --project backend python -m app.cli seed-dev
 
 On an already initialized checkout, preserve `.env` and skip only its one-time generation command. The coding session has already generated this checkout's `.env`; it has not chosen development staff passwords for you.
 
-The seed contains only organization/branch identity and staff access. It does not configure menus, opening hours, tables or booking policies.
+`seed-dev` still contains only organization/branch identity and Owner/Kitchen access. M2 adds two explicit development-only commands, after the new migration has been reviewed and its application to the target separately approved:
+
+```powershell
+uv run --frozen --project backend python -m app.cli seed-manager
+uv run --frozen --project backend python -m app.cli seed-configuration
+```
+
+Manager provisioning prompts privately and preserves existing accounts/grants. The separately approved [exact fictional seed manifest](docs/decisions/m2-seed-manifest.md) contains six categories/28 dishes, Main Hall/Patio with 12 tables/42 seats, Noida/fictional phone display and daily lunch 12:00–16:00/dinner 18:00–23:00. Configuration seed fills missing stable identities, preserves edits/archives/credentials/grants and never creates booking policies. Do not run M2 migration/seed against an existing development database before owner approval. Tests create generated schemas in the separate test DB and do not require development migration.
 
 Defaults: development PostgreSQL `127.0.0.1:5432/tableflow`; test PostgreSQL `127.0.0.1:5433/tableflow_test`. If ports conflict, change `POSTGRES_PORT` / `TEST_POSTGRES_PORT` and the corresponding URLs in `.env` consistently before first startup. Changing an existing volume's environment password does not change its database password; do not delete volumes to work around configuration problems.
 
@@ -80,6 +90,7 @@ docker compose --profile test up -d --wait db-test
 uv run --frozen --project backend pytest backend/tests/integration
 npm.cmd --prefix frontend run lint
 npm.cmd --prefix frontend run typecheck
+npm.cmd --prefix frontend run test:unit
 npm.cmd --prefix frontend run build
 npm.cmd --prefix frontend exec -- playwright install chromium
 npm.cmd --prefix frontend run test:e2e
@@ -97,7 +108,7 @@ Optional clean-source check:
 uv run --frozen --project backend python scripts/verify_clean.py
 ```
 
-This copies non-ignored source into an ignored `.local/clean-check-*` folder, installs fresh dependencies, generates fresh credentials, starts a separate Compose project on available ports, migrates empty databases and runs all checks/browser smoke. It stops its containers and **preserves their synthetic volumes**. It needs pinned Node/uv on PATH and Playwright browsers already installed. It is a source-copy check, not a literal Git clone: no commit or push was authorized.
+This copies non-ignored source into an ignored `.local/clean-check-*` folder, installs fresh dependencies, generates fresh credentials, starts a separate Compose project on available ports, migrates empty databases and runs all checks/browser smoke. It stops its containers and **preserves their synthetic volumes**. It needs pinned Node/uv on PATH and Playwright browsers already installed. This verifies the reviewed working tree before commit; it is a source-copy check, not a literal Git clone, and performs no commit or push.
 
 Optional complete locked dependency audits (create `.local` first if it does not exist):
 
@@ -123,3 +134,11 @@ Sessions expire after eight hours and rotate on login; logout revokes them in th
 Default login limits are five attempts per normalized staff email and fifty per direct peer address in a 15-minute window; successful attempts count too. A fresh CSRF token does not reset those database-backed counters. Wait for the window rather than resetting database data.
 
 Read [AGENTS.md](AGENTS.md), [product requirements](docs/PRODUCT.md), [architecture](docs/ARCHITECTURE.md), [design](docs/DESIGN.md), [plan](docs/PLAN.md), [acceptance](docs/ACCEPTANCE.md), and the [approved M1 proposal](docs/decisions/m1-foundation.md) before further changes. Owner accepted M1 on 2027-01-01 and authorized final review, commit, normal push and CI verification. Deployment, live integrations and later milestones require separate approval.
+
+## M2 local demo after reviewed development migration
+
+Open `/menu` and `/locations` as a guest. Search/category-filter dishes; check the unavailable Thai Green Curry, local pizza/noodle/brownie photos and plate placeholders. Location shows Asia/Kolkata hours and the nonfunctional Indian contact placeholder. No reservation/payment action is present.
+
+Sign in as a privately provisioned Owner: use `/staff/menu` to create/edit a category/dish, save an INR price, toggle availability and archive/restore. Reload and refresh a separate guest context to confirm persisted changes. In `/staff/settings`, edit profile/contact (Owner only), areas/tables and weekly/dated hours (Owner/Manager). Two signed-in contexts editing the same saved version must show a conflict instead of overwriting; the losing form retains entered values until explicit refresh. Kitchen has no configuration editor access. Existing M1 owner-check/logout demo remains available at `/staff`.
+
+Photo authors, source/license links and local-download details are in [CREDITS.txt](frontend/public/menu-assets/CREDITS.txt). No photo hotlinks, media uploads, external map calls or new runtime dependencies. Browser fixture credentials remain synthetic/private and traces stay disabled.

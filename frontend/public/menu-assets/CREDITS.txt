@@ -1,0 +1,31 @@
+TableFlow / Juniper Table fictional menu sample photographs
+License/source verification date: 2027-01-01
+
+Local file: pizza.jpg
+Photographer: Taryn Elliott
+Source: https://www.pexels.com/photo/a-flatlay-of-a-pizza-and-some-raw-ingredients-7172066/
+Download: https://images.pexels.com/photos/7172066/pexels-photo-7172066.jpeg?auto=compress&cs=tinysrgb&w=800
+
+Local file: noodles.jpg
+Photographer: Nano Erdozain
+Source: https://www.pexels.com/photo/delicious-chinese-noodles-in-white-bowl-28895964/
+Download: https://images.pexels.com/photos/28895964/pexels-photo-28895964.jpeg?auto=compress&cs=tinysrgb&w=800
+
+Local file: brownie.jpg
+Photographer: Razane Adra
+Source: https://www.pexels.com/photo/chocolate-brownie-13215205/
+Download: https://images.pexels.com/photos/13215205/pexels-photo-13215205.jpeg?auto=compress&cs=tinysrgb&w=800
+
+All three: Pexels License, https://www.pexels.com/license/
+Terms: https://www.pexels.com/terms-of-service/
+The photo source pages identify their authors and free-license designation.
+Pexels permits downloading, use and modification in websites/apps, including
+commercial projects. Attribution is not required; credits are retained here
+and on the public menu. These are not recorded as CC0 images.
+Do not resell standalone copies, redistribute on stock-photo platforms,
+use as trademarks, or imply endorsement by depicted people or brands.
+Images downloaded as 800px-wide JPEG renditions supplied by Pexels.
+They are illustrative stock samples, not photographs of real Juniper Table food.
+The application serves local copies only and makes no runtime request to Pexels.
+
+placeholder.svg: Original TableFlow plate illustration; no third-party content.

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { api, ApiError, mutate, type Identity } from "@/lib/api";
 
 export default function Staff() {
@@ -44,11 +45,12 @@ export default function Staff() {
   return (
     <main id="main" className="workspace">
       <div className="workspace-top">
-        <div><p className="eyebrow">Juniper Table · Staff</p><h1>Your workspace.</h1><p className="muted">M1 foundation prototype</p></div>
+        <div><p className="eyebrow">Juniper Table · Staff</p><h1>Your workspace.</h1><p className="muted">Restaurant configuration prototype</p></div>
         {identity && <button className="button secondary" disabled={busy} onClick={signOut}>Sign out</button>}
       </div>
       {error && <div role="alert" className="error"><p>{error}</p><button className="button secondary" onClick={() => setAttempt(attempt + 1)}>Try again</button></div>}
       {!identity && !error && <p role="status">Checking your staff access…</p>}
+      {identity && ["owner", "manager"].includes(identity.scopes[0].role) && <nav className="staff-nav" aria-label="Configuration shortcuts"><Link href="/staff/menu">Menu management</Link><Link href="/staff/settings">Restaurant settings</Link></nav>}
       {identity && <div className="workspace-grid">
         <section className="panel" aria-labelledby="identity-heading">
           <h2 id="identity-heading">You&apos;re signed in</h2>
@@ -59,7 +61,7 @@ export default function Staff() {
           <p className="muted small">This check requires an owner account with access to this branch. The backend verifies both permissions.</p>
           <button className="button" disabled={busy} onClick={checkAccess}>Check owner access</button>
           <p role="status" className="result">{result}</p>
-          <p className="auth-note">Restaurant operations will be added in later milestones. No menu, reservation or payment workflow is active.</p>
+          <p className="auth-note">Menu and restaurant configuration are available to authorized roles. Reservations, booking policies, live service and payments are future milestones.</p>
         </section>
       </div>}
     </main>

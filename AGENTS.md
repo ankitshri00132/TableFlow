@@ -18,6 +18,14 @@
 
 ## Working process
 
+### Milestone documentation and branches
+
+- Before each milestone, create a proposal in `docs/decisions/` and stop for explicit owner review/approval.
+- Retain the reviewed proposal unchanged as the historical planning record. Never overwrite it with implementation results.
+- After approval, implement on a separate feature branch and maintain a corresponding `-implemented.md` document recording approved decisions/amendments, actual changes, migrations/contracts, verification evidence, failures and limitations. Mark pending work honestly.
+- Keep STATUS.md and other living documentation current. Approval, implementation, owner review and merge are separate steps; commits, pushes, PRs, merges and deployment require separate owner authorization.
+- M2 owner amendment: booking policy configuration is entirely deferred to M3. Deposit/cutoff/duration/buffer/hold/grace values below describe future proposals, not approved M2 settings. No policy tables, endpoints, UI, seed or acceptance tests in M2.
+
 1. Inspect existing files, Git status and current milestone before editing.
 2. For a new milestone, explain in plain language what will change, rationale, affected files, schema/API contracts and tests. Wait for owner approval before broad changes or new milestones if requested. For an authorized implementation slice, proceed with that slice only.
 3. Use small, understandable changes; prefer a modular monolith, explicit services and transaction boundaries, maintained dependencies. Pin versions and lockfiles.
@@ -32,7 +40,7 @@
 - Table allocations are half-open [start,end) intervals including reset buffer. Prevent overlap atomically with real PostgreSQL constraints/consistent locking. Validate guest capacity, opening hours and active holds. Expire holds explicitly; don't revive expired/cancelled reservations after a late capture. Preserve future reservations when table is physically reset.
 - Separate booking, allocation, dining session, order, bill, payment and refund states. Enforce allowed transitions and permissions server-side.
 - Finalized money and order snapshots are immutable; corrections add auditable linked reversal/credit records.
-- Store money in integer paise and dates/timestamps explicitly; use server UTC clock and branch timezone for policy. Preserve deposit/refund rules version at reservation. Default ₹200 deposit, full refund at least 24h before booking start inclusive, 10-minute hold; values configurable.
+- Store money in integer paise and dates/timestamps explicitly; use server UTC clock and branch timezone. Future reservations must preserve approved deposit/refund rules at booking time. M2 contains no booking-policy configuration; deposit, cutoff, duration, buffer, hold and grace values require separate future owner approval.
 - Deposit is not sales revenue; apply only an eligible verified, unrefunded deposit once. Refund/credit cannot exceed available captured amount. Bill status derived from verified allocations. Split payments must reconcile.
 - Payment runs fake mode first, then sandbox Razorpay only; refuse live keys/actions. Never store card/CVV/bank credentials. Verify signature against raw request, provider account/order/payment identity, capture status, currency and amount. Separate dedupe of event IDs and actual captures/refunds. Durable processing before acknowledging; reconcile uncertain/late captures/refunds. No network calls inside database locks.
 - Read-only analytics are computed deterministically; no AI integration until a later approved milestone.
@@ -43,7 +51,7 @@ Use secure maintained session/auth patterns (cookie/CSRF or equivalent), backend
 
 ## Test commands
 
-M1 uses uv 0.14.0 / Python 3.14.11 and npm 11.21.3 / Node 26.15.1. Run from the repository root. On Windows use npm.cmd; on macOS/Linux use npm. Setup and environment instructions are in README.md.
+M1/M2 use uv 0.14.0 / Python 3.14.11 and npm 11.21.3 / Node 26.15.1. Run from the repository root. On Windows use npm.cmd; on macOS/Linux use npm. Setup and environment instructions are in README.md.
 
 ```text
 uv sync --project backend --frozen
@@ -56,6 +64,7 @@ uv run --frozen --project backend pytest backend/tests/integration
 npm.cmd --prefix frontend ci --strict-peer-deps
 npm.cmd --prefix frontend run lint
 npm.cmd --prefix frontend run typecheck
+npm.cmd --prefix frontend run test:unit
 npm.cmd --prefix frontend run build
 npm.cmd --prefix frontend exec -- playwright install chromium
 npm.cmd --prefix frontend run test:e2e

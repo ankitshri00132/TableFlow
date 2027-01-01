@@ -1,6 +1,6 @@
 """Verify a source-only clean setup in an ignored directory; preserve all DB volumes.
 
-Copies tracked and untracked non-ignored source, because committing is not authorized.
+Copies tracked and untracked non-ignored source to verify the working tree before commit.
 Runs installs, migrations, quality checks and browser tests with fresh local databases.
 Requires pinned uv/Node on PATH and a running Docker Linux engine.
 """
@@ -110,6 +110,7 @@ def main() -> None:
         run(npm, "--prefix", "frontend", "ci", "--strict-peer-deps")
         run(npm, "--prefix", "frontend", "run", "lint")
         run(npm, "--prefix", "frontend", "run", "typecheck")
+        run(npm, "--prefix", "frontend", "run", "test:unit")
         run(npm, "--prefix", "frontend", "run", "build")
         run(npm, "--prefix", "frontend", "run", "test:e2e")
     finally:

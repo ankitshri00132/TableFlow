@@ -1,0 +1,510 @@
+{
+  "profile": {
+    "introduction": "Many cuisines, one welcoming table. Discover Indian comfort dishes, Italian favourites, Continental classics and Asian-inspired bowls at our fictional Noida restaurant.",
+    "cuisine": "Indian · Italian · Continental · Asian",
+    "address": "Noida, Uttar Pradesh, India",
+    "phone": "+91 XXXXX XXXXX"
+  },
+  "weekly": [
+    {
+      "weekday": 0,
+      "opens_at": "12:00",
+      "closes_at": "16:00"
+    },
+    {
+      "weekday": 0,
+      "opens_at": "18:00",
+      "closes_at": "23:00"
+    },
+    {
+      "weekday": 1,
+      "opens_at": "12:00",
+      "closes_at": "16:00"
+    },
+    {
+      "weekday": 1,
+      "opens_at": "18:00",
+      "closes_at": "23:00"
+    },
+    {
+      "weekday": 2,
+      "opens_at": "12:00",
+      "closes_at": "16:00"
+    },
+    {
+      "weekday": 2,
+      "opens_at": "18:00",
+      "closes_at": "23:00"
+    },
+    {
+      "weekday": 3,
+      "opens_at": "12:00",
+      "closes_at": "16:00"
+    },
+    {
+      "weekday": 3,
+      "opens_at": "18:00",
+      "closes_at": "23:00"
+    },
+    {
+      "weekday": 4,
+      "opens_at": "12:00",
+      "closes_at": "16:00"
+    },
+    {
+      "weekday": 4,
+      "opens_at": "18:00",
+      "closes_at": "23:00"
+    },
+    {
+      "weekday": 5,
+      "opens_at": "12:00",
+      "closes_at": "16:00"
+    },
+    {
+      "weekday": 5,
+      "opens_at": "18:00",
+      "closes_at": "23:00"
+    },
+    {
+      "weekday": 6,
+      "opens_at": "12:00",
+      "closes_at": "16:00"
+    },
+    {
+      "weekday": 6,
+      "opens_at": "18:00",
+      "closes_at": "23:00"
+    }
+  ],
+  "areas": [
+    {
+      "name": "Main Hall",
+      "sort_order": 10
+    },
+    {
+      "name": "Patio",
+      "sort_order": 20
+    }
+  ],
+  "tables": [
+    {
+      "label": "T01",
+      "capacity": 2,
+      "area": "Main Hall"
+    },
+    {
+      "label": "T02",
+      "capacity": 2,
+      "area": "Main Hall"
+    },
+    {
+      "label": "T03",
+      "capacity": 2,
+      "area": "Main Hall"
+    },
+    {
+      "label": "T04",
+      "capacity": 2,
+      "area": "Main Hall"
+    },
+    {
+      "label": "T05",
+      "capacity": 4,
+      "area": "Main Hall"
+    },
+    {
+      "label": "T06",
+      "capacity": 4,
+      "area": "Main Hall"
+    },
+    {
+      "label": "T07",
+      "capacity": 4,
+      "area": "Main Hall"
+    },
+    {
+      "label": "T08",
+      "capacity": 4,
+      "area": "Main Hall"
+    },
+    {
+      "label": "T09",
+      "capacity": 4,
+      "area": "Main Hall"
+    },
+    {
+      "label": "T10",
+      "capacity": 4,
+      "area": "Patio"
+    },
+    {
+      "label": "T11",
+      "capacity": 4,
+      "area": "Patio"
+    },
+    {
+      "label": "T12",
+      "capacity": 6,
+      "area": "Patio"
+    }
+  ],
+  "categories": [
+    {
+      "name": "Indian",
+      "sort_order": 10
+    },
+    {
+      "name": "Italian",
+      "sort_order": 20
+    },
+    {
+      "name": "Continental",
+      "sort_order": 30
+    },
+    {
+      "name": "Asian",
+      "sort_order": 40
+    },
+    {
+      "name": "Desserts",
+      "sort_order": 50
+    },
+    {
+      "name": "Beverages",
+      "sort_order": 60
+    }
+  ],
+  "items": [
+    {
+      "category": "Indian",
+      "name": "Paneer Butter Masala",
+      "description": "Paneer in a mellow tomato and cashew gravy, finished with cream.",
+      "price_paise": 36000,
+      "dietary_tags": [
+        "vegetarian"
+      ],
+      "image_asset": null,
+      "available": true,
+      "sort_order": 10
+    },
+    {
+      "category": "Indian",
+      "name": "Dal Makhani",
+      "description": "Slow-simmered black lentils with tomato, butter and cream.",
+      "price_paise": 32000,
+      "dietary_tags": [
+        "vegetarian"
+      ],
+      "image_asset": null,
+      "available": true,
+      "sort_order": 20
+    },
+    {
+      "category": "Indian",
+      "name": "Chole Masala",
+      "description": "Chickpeas simmered with onion, tomato and warming spices.",
+      "price_paise": 28000,
+      "dietary_tags": [
+        "vegan"
+      ],
+      "image_asset": null,
+      "available": true,
+      "sort_order": 30
+    },
+    {
+      "category": "Indian",
+      "name": "Chicken Tikka",
+      "description": "Yogurt-marinated chicken grilled with peppers and a squeeze of lemon.",
+      "price_paise": 42000,
+      "dietary_tags": [],
+      "image_asset": null,
+      "available": true,
+      "sort_order": 40
+    },
+    {
+      "category": "Indian",
+      "name": "Vegetable Biryani",
+      "description": "Fragrant basmati rice layered with vegetables, spices and mint.",
+      "price_paise": 34000,
+      "dietary_tags": [
+        "vegetarian"
+      ],
+      "image_asset": null,
+      "available": true,
+      "sort_order": 50
+    },
+    {
+      "category": "Indian",
+      "name": "Garlic Naan",
+      "description": "Soft tandoor-style bread brushed with garlic butter.",
+      "price_paise": 9000,
+      "dietary_tags": [
+        "vegetarian"
+      ],
+      "image_asset": null,
+      "available": true,
+      "sort_order": 60
+    },
+    {
+      "category": "Italian",
+      "name": "Margherita Pizza",
+      "description": "Tomato, mozzarella and basil on a crisp hand-stretched base.",
+      "price_paise": 45000,
+      "dietary_tags": [
+        "vegetarian"
+      ],
+      "image_asset": "pizza.jpg",
+      "available": true,
+      "sort_order": 10
+    },
+    {
+      "category": "Italian",
+      "name": "Penne Arrabbiata",
+      "description": "Penne in a lively tomato, garlic and chilli sauce.",
+      "price_paise": 38000,
+      "dietary_tags": [
+        "vegan"
+      ],
+      "image_asset": null,
+      "available": true,
+      "sort_order": 20
+    },
+    {
+      "category": "Italian",
+      "name": "Creamy Mushroom Pasta",
+      "description": "Pasta with sauteed mushrooms, herbs and a creamy sauce.",
+      "price_paise": 42000,
+      "dietary_tags": [
+        "vegetarian"
+      ],
+      "image_asset": null,
+      "available": true,
+      "sort_order": 30
+    },
+    {
+      "category": "Italian",
+      "name": "Pesto Vegetable Pizza",
+      "description": "Basil pesto, mozzarella and roasted seasonal vegetables.",
+      "price_paise": 49000,
+      "dietary_tags": [
+        "vegetarian"
+      ],
+      "image_asset": null,
+      "available": true,
+      "sort_order": 40
+    },
+    {
+      "category": "Italian",
+      "name": "Garlic Bread",
+      "description": "Toasted bread with garlic butter and parsley.",
+      "price_paise": 19000,
+      "dietary_tags": [
+        "vegetarian"
+      ],
+      "image_asset": null,
+      "available": true,
+      "sort_order": 50
+    },
+    {
+      "category": "Continental",
+      "name": "Grilled Herb Chicken",
+      "description": "Herb-marinated chicken with mashed potatoes and seasonal vegetables.",
+      "price_paise": 54000,
+      "dietary_tags": [],
+      "image_asset": null,
+      "available": true,
+      "sort_order": 10
+    },
+    {
+      "category": "Continental",
+      "name": "Roasted Vegetable Steak",
+      "description": "A vegetable patty with pepper sauce and roasted potatoes.",
+      "price_paise": 41000,
+      "dietary_tags": [
+        "vegetarian"
+      ],
+      "image_asset": null,
+      "available": true,
+      "sort_order": 20
+    },
+    {
+      "category": "Continental",
+      "name": "Mushroom Soup",
+      "description": "A smooth mushroom soup with a swirl of cream.",
+      "price_paise": 24000,
+      "dietary_tags": [
+        "vegetarian"
+      ],
+      "image_asset": null,
+      "available": true,
+      "sort_order": 30
+    },
+    {
+      "category": "Continental",
+      "name": "Garden Salad",
+      "description": "Crisp greens, cucumber and tomato in a lemon olive-oil dressing.",
+      "price_paise": 26000,
+      "dietary_tags": [
+        "vegan"
+      ],
+      "image_asset": null,
+      "available": true,
+      "sort_order": 40
+    },
+    {
+      "category": "Asian",
+      "name": "Vegetable Hakka Noodles",
+      "description": "Wok-tossed noodles with crunchy vegetables and a light soy dressing.",
+      "price_paise": 32000,
+      "dietary_tags": [
+        "vegan"
+      ],
+      "image_asset": "noodles.jpg",
+      "available": true,
+      "sort_order": 10
+    },
+    {
+      "category": "Asian",
+      "name": "Chilli Paneer",
+      "description": "Paneer and peppers tossed in a tangy chilli-garlic sauce.",
+      "price_paise": 36000,
+      "dietary_tags": [
+        "vegetarian"
+      ],
+      "image_asset": null,
+      "available": true,
+      "sort_order": 20
+    },
+    {
+      "category": "Asian",
+      "name": "Chicken Fried Rice",
+      "description": "Rice stir-fried with chicken, egg and spring onion.",
+      "price_paise": 35000,
+      "dietary_tags": [
+        "contains-egg"
+      ],
+      "image_asset": null,
+      "available": true,
+      "sort_order": 30
+    },
+    {
+      "category": "Asian",
+      "name": "Thai Green Curry",
+      "description": "Coconut green curry with vegetables, served with steamed rice.",
+      "price_paise": 43000,
+      "dietary_tags": [
+        "vegan"
+      ],
+      "image_asset": null,
+      "available": false,
+      "sort_order": 40
+    },
+    {
+      "category": "Asian",
+      "name": "Vegetable Spring Rolls",
+      "description": "Crisp rolls filled with vegetables, served with sweet chilli dip.",
+      "price_paise": 25000,
+      "dietary_tags": [
+        "vegan"
+      ],
+      "image_asset": null,
+      "available": true,
+      "sort_order": 50
+    },
+    {
+      "category": "Desserts",
+      "name": "Chocolate Brownie",
+      "description": "A rich chocolate brownie served warm with chocolate sauce.",
+      "price_paise": 22000,
+      "dietary_tags": [
+        "contains-egg"
+      ],
+      "image_asset": "brownie.jpg",
+      "available": true,
+      "sort_order": 10
+    },
+    {
+      "category": "Desserts",
+      "name": "Gulab Jamun",
+      "description": "Soft milk dumplings in a lightly scented sugar syrup.",
+      "price_paise": 16000,
+      "dietary_tags": [
+        "vegetarian"
+      ],
+      "image_asset": null,
+      "available": true,
+      "sort_order": 20
+    },
+    {
+      "category": "Desserts",
+      "name": "Vanilla Ice Cream",
+      "description": "Two scoops of vanilla ice cream.",
+      "price_paise": 15000,
+      "dietary_tags": [
+        "vegetarian"
+      ],
+      "image_asset": null,
+      "available": true,
+      "sort_order": 30
+    },
+    {
+      "category": "Desserts",
+      "name": "Mango Panna Cotta",
+      "description": "A creamy set dessert with a bright mango topping.",
+      "price_paise": 24000,
+      "dietary_tags": [],
+      "image_asset": null,
+      "available": true,
+      "sort_order": 40
+    },
+    {
+      "category": "Beverages",
+      "name": "Fresh Lime Soda",
+      "description": "Fresh lime and sparkling water, served sweet or salted.",
+      "price_paise": 14000,
+      "dietary_tags": [
+        "vegan"
+      ],
+      "image_asset": null,
+      "available": true,
+      "sort_order": 10
+    },
+    {
+      "category": "Beverages",
+      "name": "Mango Lassi",
+      "description": "Chilled yogurt blended with mango.",
+      "price_paise": 18000,
+      "dietary_tags": [
+        "vegetarian"
+      ],
+      "image_asset": null,
+      "available": true,
+      "sort_order": 20
+    },
+    {
+      "category": "Beverages",
+      "name": "Masala Chai",
+      "description": "Milk tea brewed with warming spices.",
+      "price_paise": 10000,
+      "dietary_tags": [
+        "vegetarian"
+      ],
+      "image_asset": null,
+      "available": true,
+      "sort_order": 30
+    },
+    {
+      "category": "Beverages",
+      "name": "Cold Coffee",
+      "description": "Chilled milk coffee blended until frothy.",
+      "price_paise": 19000,
+      "dietary_tags": [
+        "vegetarian"
+      ],
+      "image_asset": null,
+      "available": true,
+      "sort_order": 40
+    }
+  ]
+}

@@ -10,6 +10,7 @@ from secrets import token_hex, token_urlsafe
 from app.cli import seed
 from app.core.config import Settings
 from app.core.db import session_factory
+from app.modules.configuration.seed import seed_configuration
 from dotenv import load_dotenv
 from sqlalchemy import create_engine, text
 from sqlalchemy.engine import make_url
@@ -51,7 +52,8 @@ def main() -> None:
         command.upgrade(Config(str(ROOT / "backend/alembic.ini")), "head")
         password = token_urlsafe(24)
         factory = session_factory(Settings())
-        seed(factory, {"owner": password, "kitchen": password})
+        seed(factory, {"owner": password, "manager": password, "kitchen": password})
+        seed_configuration(factory, environment="test")
         factory.kw["bind"].dispose()
         print(
             json.dumps(

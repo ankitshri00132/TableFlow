@@ -37,7 +37,7 @@ class Membership(Base):
     __table_args__ = (
         UniqueConstraint("org_id", "user_id"),
         UniqueConstraint("org_id", "id"),
-        CheckConstraint("role IN ('owner', 'kitchen')", name="membership_role"),
+        CheckConstraint("role IN ('owner', 'manager', 'kitchen')", name="membership_role"),
     )
 
     id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
