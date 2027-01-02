@@ -9,6 +9,7 @@ from app.modules.floor import models as floor_models  # noqa: F401
 from app.modules.identity import models as identity_models  # noqa: F401
 from app.modules.organization import configuration_models  # noqa: F401
 from app.modules.organization import models as organization_models  # noqa: F401
+from app.modules.reservations import models as reservation_models  # noqa: F401
 
 target_metadata = Base.metadata
 url = Settings().database_url

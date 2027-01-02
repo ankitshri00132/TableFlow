@@ -36,6 +36,7 @@ class DiningArea(ScopedRecord, Base):
 class DiningTable(ScopedRecord, Base):
     __tablename__ = "dining_tables"
     __table_args__ = (
+        UniqueConstraint("org_id", "branch_id", "id", name="uq_dining_table_scope_id"),
         ForeignKeyConstraint(["org_id", "branch_id"], ["branches.org_id", "branches.id"]),
         ForeignKeyConstraint(
             ["org_id", "branch_id", "area_id"],

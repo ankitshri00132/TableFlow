@@ -44,7 +44,7 @@ test("guest menu, category search, local photos, fallback and location", async (
   await expect(page.getByText("+91 XXXXX XXXXX", { exact: false })).toBeVisible();
   await expect(page.getByText("12:00–16:00 / 18:00–23:00")).toHaveCount(7);
   await expect(page.locator('a[href^="tel:"],a[href^="mailto:"]')).toHaveCount(0);
-  await expect(page.getByText("Online reservations are not available", { exact: false })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Reserve a table" })).toHaveAttribute("href", "/reserve");
   await page.screenshot({ path: info.outputPath("location.png"), fullPage: true });
   await noOverflow(page);
   expect(externalImages).toEqual([]);

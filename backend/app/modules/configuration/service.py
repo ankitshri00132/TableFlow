@@ -7,13 +7,13 @@ parent-state checks, size limits, replay claims and writes. No network calls her
 import json
 import re
 from datetime import date, timedelta
-from typing import Any
+from typing import Any, cast
 from uuid import UUID
 from zoneinfo import ZoneInfo
 
 from fastapi import HTTPException
 from pydantic import BaseModel, ValidationError
-from sqlalchemy import func, inspect, select
+from sqlalchemy import Select, func, inspect, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, sessionmaker
 
@@ -75,6 +75,8 @@ def authorize(
     # Lock the branch for writes before the authoritative scope/role check.
     if csrf is not None:
         db.scalar(select(Branch).where(Branch.id == branch_id).with_for_update())
+        if find_session(db, cookie) is None:
+            raise HTTPException(401, "Please sign in.")
     result = db.execute(
         select(Branch, Membership.role)
         .join(Organization, Organization.id == Branch.org_id)
@@ -87,12 +89,14 @@ def authorize(
             (Membership.org_id == BranchGrant.org_id)
             & (Membership.id == BranchGrant.membership_id),
         )
+        .join(User, User.id == Membership.user_id)
         .where(
             Branch.id == branch_id,
             Branch.active.is_(True),
             Organization.active.is_(True),
             Membership.user_id == user.id,
             Membership.active.is_(True),
+            User.active.is_(True),
         )
     ).one_or_none()
     if result is None:
@@ -103,10 +107,13 @@ def authorize(
     return branch, user.id
 
 
-def scoped(db: Session, model: type[Any], branch: Branch, object_id: UUID | None = None) -> Any:
-    query = select(model).where(model.org_id == branch.org_id, model.branch_id == branch.id)
+def scoped[T](
+    db: Session, model: type[T], branch: Branch, object_id: UUID | None = None
+) -> Select[T]:
+    columns = cast(Any, model).__table__.c
+    query = select(model).where(columns.org_id == branch.org_id, columns.branch_id == branch.id)
     if object_id is not None:
-        query = query.where(model.id == object_id)
+        query = query.where(columns.id == object_id)
     return query
 
 
@@ -282,6 +289,18 @@ def mutate(
                     "intervals"
                 ]
             db.flush()
+            if kind in {"hours", "hours/exceptions"} or (update and kind in {"tables", "areas"}):
+                from app.modules.reservations.setup_guard import guard_setup
+
+                guard_setup(
+                    db,
+                    branch,
+                    actor_id,
+                    kind,
+                    utcnow(),
+                    changed=row if kind in {"tables", "areas"} else None,
+                    day=row.local_date if kind == "hours/exceptions" else None,
+                )
             result = dto(row)
             db.add(
                 ConfigurationAudit(

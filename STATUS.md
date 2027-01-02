@@ -1,5 +1,47 @@
 # Actual project status
 
+## M3 accepted · feature-branch commit, push and PR authorized · 2027-01-02
+
+The Owner accepted both corrected phone forms. The fixed `+91` is inside a unified field and exactly ten ASCII digits are accepted. Reviewed the complete M3 diff against accepted M2 merge `f6c1b5e08a81ab4ea25ca448de0e34f887fe08da` and D1–D10. The latest layout change touches CSS and browser assertions. Canonical storage, backend validation, permissions and reservation behavior remain intact.
+
+Final frontend lint, typecheck, production build, 2 unit tests and all 30 desktop/tablet/mobile Chromium cases passed. Earlier unchanged evidence includes 74 backend tests, backend quality gates, clean-source setup, isolated migration checks and zero known dependency audit findings. All 25 development table fingerprints and `.env` matched before and after. The original proposal and migration checksums match. [Final review and screenshots](docs/decisions/m3-table-reservations-implemented.md#final-m3-pre-commit-review--2027-01-02). The Owner accepted the implementation, manual review, phone correction and final verification, and authorized the reviewed commit, normal push of `feature/m3-table-reservations` and PR targeting `main`. GitHub Actions results will be reported against the resulting commit. Merge, deployment and M4 remain separate approval gates.
+
+## M3 manual acceptance follow-up verified · final Owner review pending · 2027-01-02
+
+Recorded Owner-reported policy publication, web and phone bookings, cancellation, distinct allocations, closure conflict, Kitchen denial, independent Edge/Brave contention, and hold expiry and capacity reclamation. Both booking forms now use a fixed `+91` prefix and accept ten ASCII digits. Both APIs normalize newly accepted contacts to `+91` followed by the digits. All 25 development table fingerprints and the `.env` matched before and after the correction.
+
+Fresh isolated source verification passed with 74 backend tests, 2 frontend unit tests and 30 Chromium cases. Lint, format, type checks, build, migration checks and locked dependency audits passed. The migration and original proposal checksums match. The existing running demo was left as-is. The corrected build and uncommitted changes await final Owner review on `feature/m3-table-reservations`. [Manual evidence and exact checks](docs/decisions/m3-table-reservations-implemented.md#owner-manual-acceptance-and-phone-correction--2027-01-02).
+
+## M3 localhost demo started · Owner publication pending · 2027-01-02
+
+Started the API, existing M3 frontend build and the periodic hold-expiry worker on `feature/m3-table-reservations` using the verified `0003_reservations` development database. API and frontend listeners and the database host binding are on `127.0.0.1`. The local demo secret was generated privately and is held in the API and worker process environments for this session. The original `.env` was preserved.
+
+API liveness/readiness and the public menu, staff login and reservation pages returned HTTP 200. The proxied menu returned six categories and 28 dishes. The worker's initial sweep affected zero rows, and a read-only policy check returned `policy_unpublished`. All 16 M1/M2 fingerprints still match and all eight M3 tables are empty. The demo is ready for Owner publication and [manual acceptance](README.md#m3-local-reservation-demo).
+
+## M3 development migration applied and verified · 2027-01-02
+
+On `feature/m3-table-reservations` at accepted M2 merge `f6c1b5e08a81ab4ea25ca448de0e34f887fe08da`, applied only `0003_reservations` to `127.0.0.1:5432/tableflow`, schema `public`, after explicit owner authorization. The approved migration SQL, original proposal and verified backup checksums matched. Alembic metadata check passed. The installed extension and UUID operator class, 12 scoped foreign keys, active-only half-open GiST constraint and policy immutability trigger were confirmed. All eight new tables are empty.
+
+All 16 existing M1/M2 domain and operational table fingerprints matched the pre-migration backup. The only expected data difference was the Alembic revision. PostgreSQL remains running on the original volume with the original `.env`. The application is stopped and policy publication is pending. [Migration commands and verification evidence](docs/decisions/m3-table-reservations-implemented.md#approved-development-migration-applied--2027-01-02).
+
+## M3 development backup and preflight verified · migration approval pending · 2027-01-02
+
+On `feature/m3-table-reservations`, verified accepted baseline `f6c1b5e08a81ab4ea25ca448de0e34f887fe08da` and the original proposal checksum. The regenerated forward SQL matches the reviewed SQL. PostgreSQL 18.7 at `127.0.0.1:5432/tableflow`, schema `public`, remains at `0002_configuration`. The configured local role has the required permissions and `btree_gist` 1.8 is available to install.
+
+Backed up the development database to ignored `.local/m3-development-20270102T083038Z/tableflow-before-m3.dump` (62,350 bytes). Archive inventory, full decode and full isolated restore passed. All 17 counts and fingerprints matched the source snapshot and the post-backup development check. The development volume and `.env` were preserved. No migration, seed or policy publication was performed. [Preflight detail, backup fingerprints and exact upgrade command](docs/decisions/m3-table-reservations-implemented.md#development-pre-migration-review-and-backup--2027-01-02).
+
+## M3 locally verified · owner review pending · 2027-01-02
+
+Implemented the owner-approved local reservation demo on `feature/m3-table-reservations` from accepted M2 merge `f6c1b5e08a81ab4ea25ca448de0e34f887fe08da`. Local `main` was fast-forwarded without force. The original proposal's SHA-256 matches before and after implementation. [M3 implementation record](docs/decisions/m3-table-reservations-implemented.md) · [Reviewed migration SQL](docs/decisions/m3-migration-review.sql) · [Local demo](README.md#m3-local-reservation-demo).
+
+Passed 73 backend tests with real PostgreSQL integration, 2 frontend unit tests, 30 Chromium desktop/tablet/mobile cases, Ruff lint/format, mypy, frontend lint/typecheck/build and migration metadata checks. The PostgreSQL suite verified the GiST constraint, allocation races, deadline handling and preservation of M2 data on upgrade. Application verification used isolated synthetic fixtures. Existing development data and policy were untouched. M3 remains uncommitted and is awaiting explicit review.
+
+## M2 merged and verified · M3 proposal awaiting review · 2027-01-02
+
+[PR #1](https://github.com/ankitshri00132/TableFlow/pull/1) merged into `main` at `f6c1b5e08a81ab4ea25ca448de0e34f887fe08da`. GitHub reports success for [TableFlow checks run 53154048241](https://github.com/ankitshri00132/TableFlow/actions/runs/53154048241) on that commit. After fetching, `origin/main` matches the accepted SHA. Local `main` is three commits behind with no local-only commits. The checked-out M2 feature branch has the same tracked tree as the accepted merge. No checkout or local branch update was performed.
+
+The original [M3 table-reservations proposal](docs/decisions/m3-table-reservations.md) is ready for explicit owner review. M3 policy recommendations are pending. Planning involved source and baseline inspection only, with no M3 application changes, database operations or test runs.
+
 ## M2 manually accepted; final local gates passed — 2027-01-01
 
 Owner authorized M2 with D1–D10 amendments on `feature/m2-restaurant-configuration`, based on exact accepted M1 commit `f9e72f86232fa9b5a2d6821667a373b47a444375`. Original proposal preserved byte-for-byte; separate [M2 implementation record](docs/decisions/m2-restaurant-configuration-implemented.md) contains approved scope and evolving evidence. Owner separately approved the exact 28-dish/table/photo seed manifest. Entire booking-policy configuration is deferred to M3; no deposit/cutoff/duration/buffer/hold/grace values approved.

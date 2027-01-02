@@ -128,6 +128,8 @@ A guest should never pay without seeing the restaurant, reservation time, exact 
 
 **M2 owner amendment (2027-01-01):** Entire booking-policy configuration and execution are deferred to M3 or the applicable later milestone. The illustrative deposit, cutoff, dining duration, buffer, hold and grace values below remain unapproved. M2 creates no policy tables, references, APIs, settings UI, seed or associated acceptance tests. See the separate M2 implementation record for approved configuration scope.
 
+**M3 owner approval (2027-01-02)** establishes the separate local no-payment demonstration. Juniper Table uses the existing Asia/Kolkata schedule, one table for 1–6 guests, 30-minute starts and lead time, a 30-day horizon, 90 minutes of dining plus 15 minutes of reset, a 10-minute hold, and 15 minutes of arrival grace before a manual no-show. Owner publication activates policy. See the [M3 implementation record](decisions/m3-table-reservations-implemented.md). The financial examples below are still proposals for a later milestone.
+
 ## Proposed demo configuration (not final restaurant policy)
 
 | Policy | Illustrative default |

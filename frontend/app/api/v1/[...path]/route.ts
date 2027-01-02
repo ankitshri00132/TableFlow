@@ -38,7 +38,7 @@ async function forward(request: NextRequest) {
       cache: "no-store", redirect: "manual", signal: AbortSignal.timeout(10_000),
     });
     const safeHeaders = new Headers({ "Cache-Control": "no-store" });
-    for (const key of ["content-type", "x-correlation-id", "retry-after"]) {
+    for (const key of ["content-type", "x-correlation-id", "retry-after", "referrer-policy"]) {
       const value = upstream.headers.get(key);
       if (value) safeHeaders.set(key, value);
     }

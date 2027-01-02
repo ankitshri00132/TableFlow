@@ -1,4 +1,5 @@
 import { spawnSync } from "node:child_process";
+import { randomBytes } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -25,6 +26,8 @@ try {
       APP_ORIGIN: "http://localhost:3001",
       COOKIE_SECURE: "false",
       LOGIN_LIMIT: "100",
+      RESERVATION_DEMO_ENABLED: "true",
+      RESERVATION_DEMO_SECRET: randomBytes(32).toString("hex"),
       BACKEND_URL: "http://127.0.0.1:8001",
       E2E_PASSWORD: fixture.password,
     },

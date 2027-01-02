@@ -50,7 +50,7 @@ export default function Staff() {
       </div>
       {error && <div role="alert" className="error"><p>{error}</p><button className="button secondary" onClick={() => setAttempt(attempt + 1)}>Try again</button></div>}
       {!identity && !error && <p role="status">Checking your staff access…</p>}
-      {identity && ["owner", "manager"].includes(identity.scopes[0].role) && <nav className="staff-nav" aria-label="Configuration shortcuts"><Link href="/staff/menu">Menu management</Link><Link href="/staff/settings">Restaurant settings</Link></nav>}
+      {identity && ["owner", "manager"].includes(identity.scopes[0].role) && <nav className="staff-nav" aria-label="Configuration shortcuts"><Link href="/staff/reservations">Reservations</Link><Link href="/staff/menu">Menu management</Link><Link href="/staff/settings">Restaurant settings</Link></nav>}
       {identity && <div className="workspace-grid">
         <section className="panel" aria-labelledby="identity-heading">
           <h2 id="identity-heading">You&apos;re signed in</h2>

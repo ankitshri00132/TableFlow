@@ -7,7 +7,7 @@ from uuid import uuid4
 import pytest
 from alembic import command
 from fastapi.testclient import TestClient
-from sqlalchemy import func, inspect, select
+from sqlalchemy import func, inspect, select, text
 from sqlalchemy.exc import IntegrityError
 
 from app.cli import ORG_ID, seed
@@ -86,7 +86,7 @@ def test_public_seed_persistence_visibility_and_sanitized_dto(
     with configured["factory"]() as db:
         assert db.scalar(select(func.count()).select_from(DiningTable)) == 12
         assert db.scalar(select(func.sum(DiningTable.capacity))) == 42
-        assert not any("polic" in n for n in inspect(db.connection()).get_table_names())
+        assert db.execute(text("SELECT count(*) FROM booking_policies")).scalar_one() == 0
 
 
 @pytest.mark.parametrize(
@@ -337,8 +337,24 @@ def test_csrf_replay_revocation_validation_and_no_policy_endpoints(
         session.expires_at = utcnow() - timedelta(seconds=1)
         session.created_at = utcnow() - timedelta(hours=9)
     assert client.get(base + "/areas").status_code == 401
-    assert client.get(base + "/booking-policies/current").status_code == 404
-    assert client.post(base + "/booking-policies", json={}).status_code == 404
+    assert client.get(base + "/booking-policies/current").status_code == 401
+
+
+def test_m2_router_has_no_policy_endpoints(database: dict[str, Any]) -> None:
+    from fastapi import FastAPI
+
+    from app.modules.configuration.routes import router
+    from app.modules.identity.routes import router as identity_router
+
+    command.downgrade(database["config"], "0002_configuration")
+    m2 = FastAPI()
+    m2.include_router(router)
+    m2.include_router(identity_router)
+    assert "/api/v1/branches/{branch_id}/hours" in m2.openapi()["paths"]
+    with TestClient(m2) as client:
+        base = f"/api/v1/branches/{database['branch']}"
+        assert client.get(base + "/booking-policies/current").status_code == 404
+        assert client.post(base + "/booking-policies", json={}).status_code == 404
 
 
 def test_postgres_scope_constraints_and_normalized_uniqueness(configured: dict[str, Any]) -> None:
@@ -473,12 +489,18 @@ def test_populated_m1_upgrade_preserves_accounts_sessions_and_no_policy(
     with TestClient(database["app"]) as client:
         login(client, database)
         before = client.get("/api/v1/me").json()
+        command.upgrade(config, "0002_configuration")
+        assert client.get("/api/v1/me").json() == before
+        seed_configuration(database["factory"], environment="test")
+        with database["factory"]() as db:
+            assert not any("polic" in t for t in inspect(db.connection()).get_table_names())
         command.upgrade(config, "head")
         assert client.get("/api/v1/me").json() == before
         assert client.get("/health/ready").status_code == 200
         command.check(config)
         with database["factory"]() as db:
-            assert not any("polic" in t for t in inspect(db.connection()).get_table_names())
+            assert "booking_policies" in inspect(db.connection()).get_table_names()
+            assert db.execute(text("SELECT count(*) FROM booking_policies")).scalar_one() == 0
 
 
 def test_manager_downgrade_refuses_without_deleting_data(configured: dict[str, Any]) -> None:

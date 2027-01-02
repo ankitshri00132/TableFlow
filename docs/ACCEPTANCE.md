@@ -6,6 +6,10 @@ The matrix below describes full-product acceptance requirements; it is not a cla
 
 Public profile/menu/location and hours; permitted Owner/Manager setup/menu persistence; Kitchen denial; branch/org/nested-reference isolation; exact integer-paise prices and local-only image allowlist/fallback; unavailable/archived visibility; parent archive/restore rules; atomic audit/replay, stale-edit and independent-connection concurrency tests; empty/populated-M1 upgrade and disposable rollback/reapplication; preserved M1 regressions; production build and desktop/tablet/mobile browser checks. Original proposal policy-version tests are explicitly removed from M2 scope: **no booking-policy tables/references/endpoints/UI/seed or policy acceptance tests**. Future order snapshot I6/O02 checks remain M6. Record exact commands/results and limitations in [m2-restaurant-configuration-implemented.md](decisions/m2-restaurant-configuration-implemented.md).
 
+## M3 approved acceptance boundary
+
+Use the [M3 implementation record](decisions/m3-table-reservations-implemented.md) for actual results. M3 covers R01–R05, expiry and replacement from R06, R09, staff cancellation and manual no-show, configuration conflicts, and scoped access/retention with isolated local data. Later milestones cover paid capture and refunds, guest cancellation after confirmation, moves, walk-ins and physical table operations.
+
 ## Invariants
 
 I1: For each physical table and branch, active allocation intervals must never overlap; expiry/cancel releases only correct allocation.
