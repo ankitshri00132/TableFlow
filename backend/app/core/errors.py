@@ -1,6 +1,7 @@
 from uuid import uuid4
 
 from fastapi import Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException
 
@@ -26,7 +27,10 @@ async def http_error(request: Request, exc: Exception) -> JSONResponse:
         429: "rate_limited",
     }
     response = error_response(
-        request, exc.status_code, codes.get(exc.status_code, "error"), str(exc.detail)
+        request,
+        exc.status_code,
+        getattr(exc, "code", codes.get(exc.status_code, "error")),
+        str(exc.detail),
     )
     if exc.headers:
         response.headers.update(exc.headers)
@@ -35,4 +39,10 @@ async def http_error(request: Request, exc: Exception) -> JSONResponse:
 
 async def validation_error(request: Request, exc: Exception) -> JSONResponse:
     # Pydantic's default errors include the submitted input, potentially a password.
+    if isinstance(exc, RequestValidationError) and any(
+        error["type"] == "reservation_phone_digits" for error in exc.errors()
+    ):
+        return error_response(
+            request, 422, "invalid_input", "Enter exactly 10 digits (0–9) after +91."
+        )
     return error_response(request, 422, "invalid_input", "Check the submitted fields.")

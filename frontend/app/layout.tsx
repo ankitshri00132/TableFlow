@@ -18,7 +18,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <span className="brand-mark" aria-hidden="true">J</span>
             Juniper Table<span className="wordmark-dot" aria-hidden="true">.</span>
           </Link>
-          <nav aria-label="Main navigation"><Link href="/menu">Menu</Link><Link href="/locations">Location</Link><Link href="/staff">Staff workspace <span aria-hidden="true">↗</span></Link></nav>
+          <nav aria-label="Main navigation"><Link href="/menu">Menu</Link><Link href="/locations">Location</Link><Link href="/reserve">Reserve</Link><Link href="/staff">Staff workspace <span aria-hidden="true">↗</span></Link></nav>
         </header>
         {children}
         <footer className="site-footer">

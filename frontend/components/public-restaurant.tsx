@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import { assetPath, days, money, type PublicBranch, type PublicMenu } from "@/lib/configuration";
@@ -45,6 +46,6 @@ export function PublicRestaurant({ view }: { view: "summary" | "menu" | "locatio
   }
   return <div className={view === "summary" ? "restaurant-summary" : "location-grid"}>
     <section className="panel"><p className="eyebrow">A table for every taste</p><h2>{view === "summary" ? "Many cuisines. One welcoming table." : "Find our fictional table."}</h2><p>{branch.introduction || "Restaurant introduction has not been configured yet."}</p><p className="cuisine-line">{branch.cuisine}</p><p><strong>{branch.address || "Location not configured"}</strong></p>{branch.phone && <p>{branch.phone} <span className="muted small">— fictional, nonfunctional contact placeholder</span></p>}<p className="muted small">One fictional location · {branch.timezone}</p></section>
-    <section className="panel"><p className="eyebrow">Lunch &amp; dinner</p><h2>Opening hours</h2>{!branch.hours_configured ? <p>Hours have not been configured yet.</p> : <dl className="hours-list">{days.map((day, index) => <div key={day}><dt>{day}</dt><dd>{branch.weekly.filter(i => i.weekday === index).map(i => `${i.opens_at.slice(0, 5)}–${i.closes_at.slice(0, 5)}`).join(" / ") || "Closed"}</dd></div>)}</dl>}{branch.exceptions.length > 0 && <><h3>Dated changes</h3><ul>{branch.exceptions.map(e => <li key={e.local_date}>{e.local_date}: {e.closed ? "Closed" : e.intervals.map(i => `${i.opens_at.slice(0, 5)}–${i.closes_at.slice(0, 5)}`).join(" / ")}</li>)}</ul></>}<p className="auth-note">Online reservations are not available in this prototype yet. No booking or payment is accepted.</p></section>
+    <section className="panel"><p className="eyebrow">Lunch &amp; dinner</p><h2>Opening hours</h2>{!branch.hours_configured ? <p>Hours have not been configured yet.</p> : <dl className="hours-list">{days.map((day, index) => <div key={day}><dt>{day}</dt><dd>{branch.weekly.filter(i => i.weekday === index).map(i => `${i.opens_at.slice(0, 5)}–${i.closes_at.slice(0, 5)}`).join(" / ") || "Closed"}</dd></div>)}</dl>}{branch.exceptions.length > 0 && <><h3>Dated changes</h3><ul>{branch.exceptions.map(e => <li key={e.local_date}>{e.local_date}: {e.closed ? "Closed" : e.intervals.map(i => `${i.opens_at.slice(0, 5)}–${i.closes_at.slice(0, 5)}`).join(" / ")}</li>)}</ul></>}<p className="auth-note"><Link href="/reserve">Reserve a table</Link> in the local demo.</p></section>
   </div>;
 }

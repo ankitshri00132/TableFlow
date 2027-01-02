@@ -1,8 +1,8 @@
 # TableFlow · Juniper Table
 
-TableFlow connects fictional Juniper Table's public restaurant site with a scoped staff workspace. M1 is accepted and its GitHub Actions run succeeded. M2 configuration on `feature/m2-restaurant-configuration` is manually accepted and final local gates passed; feature-branch commit/push/PR and CI verification are authorized. The existing local development migration/seed is complete. See the [implementation record](docs/decisions/m2-restaurant-configuration-implemented.md) for evidence and limitations; resulting commit/PR/CI outcomes are reported in the PR and final handoff. Asia/Kolkata remains the branch timezone. Merge, deployment and M3 require separate approval.
+TableFlow connects fictional Juniper Table's public restaurant site with a scoped staff workspace. M1 and M2 are accepted. [M2 PR #1](https://github.com/ankitshri00132/TableFlow/pull/1) merged at `f6c1b5e08a81ab4ea25ca448de0e34f887fe08da` and [main CI passed](https://github.com/ankitshri00132/TableFlow/actions/runs/53154048241). The authorized M3 feature branch adds a local reservation demo. See the [M3 implementation record](docs/decisions/m3-table-reservations-implemented.md) for verification and review status.
 
-M2 scope is approved for public menu/location, restaurant profile, dining setup and weekly/dated hours, Owner/Manager permissions and transactional configuration reliability. **Entire booking-policy configuration is deferred to M3**; deposits, cutoff, duration, buffers, holds and grace remain unapproved. Reservations, payments, ordering/kitchen operations, reports, AI and multi-branch UI remain unimplemented. Original proposals stay unchanged; approved decisions and implementation evidence live in separate `-implemented.md` records and STATUS.md.
+M2 covers public menu/location, restaurant profile, dining setup and weekly/dated hours. M3 covers demo reservation search, holds, confirmation, an Owner-published policy and a scoped staff reservation desk. Financial policy, payments, guest self-service cancellation and refunds belong to M4. Original proposals are historical records. Approved changes and verification are recorded separately.
 
 ## Prerequisites
 
@@ -25,7 +25,7 @@ $env:PLAYWRIGHT_BROWSERS_PATH = Join-Path $PWD '.local/pw-browsers'
 
 ## First setup
 
-The following is for a new empty local database. On an existing M1 checkout, preserve `.env`/volumes and stop before `upgrade head`: M2's forward migration requires separate owner review/approval for that development target. Isolated integration/browser tests can run without migrating development data.
+The following is for a new empty local database. For an existing database, preserve `.env` and volumes and stop before `upgrade head` until the owner approves the migration for that target. Isolated integration and browser tests use a separate database. M3 requires PostgreSQL `btree_gist` in the `public` schema. Migration provisions it if permitted, uses schema-qualified UUID operator classes, and leaves the shared extension installed on downgrade.
 
 ```powershell
 uv sync --project backend --frozen
@@ -142,3 +142,23 @@ Open `/menu` and `/locations` as a guest. Search/category-filter dishes; check t
 Sign in as a privately provisioned Owner: use `/staff/menu` to create/edit a category/dish, save an INR price, toggle availability and archive/restore. Reload and refresh a separate guest context to confirm persisted changes. In `/staff/settings`, edit profile/contact (Owner only), areas/tables and weekly/dated hours (Owner/Manager). Two signed-in contexts editing the same saved version must show a conflict instead of overwriting; the losing form retains entered values until explicit refresh. Kitchen has no configuration editor access. Existing M1 owner-check/logout demo remains available at `/staff`.
 
 Photo authors, source/license links and local-download details are in [CREDITS.txt](frontend/public/menu-assets/CREDITS.txt). No photo hotlinks, media uploads, external map calls or new runtime dependencies. Browser fixture credentials remain synthetic/private and traces stay disabled.
+
+## M3 local reservation demo
+
+For a fresh isolated local development target, follow first setup and provision the fictional restaurant, Owner/Manager and M2 configuration. Review [0003 offline SQL](docs/decisions/m3-migration-review.sql) before any separately approved existing-database migration. The ordinary guest demo is disabled by default. Enable it only for a local synthetic database. In the API terminal, set the following before starting the API. Use the same secret for restarts when testing recovery and retries. Keep it private and out of Git.
+
+```powershell
+$env:RESERVATION_DEMO_ENABLED = 'true'
+$env:RESERVATION_DEMO_SECRET = backend/.venv/Scripts/python.exe -c 'import secrets; print(secrets.token_urlsafe(32))'
+```
+
+1. Sign in as Owner, go to **Restaurant settings → Booking policy**, acknowledge the approved terms and select **Publish booking policy**. Initial policy version is 1. In Noida, the daily service blocks are 12:00–16:00 and 18:00–23:00. Policy v1 admits 1–6 guests, one table, 30-minute starts from service opening, local today through today +30 inclusive, and a 30-minute lead. Dining is 90 minutes plus 15 minutes reset within one service block. Holds last 10 minutes and staff review no-shows after 15 minutes.
+2. In a separate browser context open `/reserve`, choose a date and 1–6 guests, then select a start. Enter a fictional name such as `Example Diner` and exactly 10 digits after the fixed **+91** prefix, for example `0000000000`. Both booking forms use this format. New contacts are saved as `+91` followed by the ten digits. Confirm and reload to recover the reference in that browser. A reservation session lasts 24 hours from issue. The guest hold can be released via **Choose another time**.
+3. Sign in as Manager and open **Reservations**. Filter by service date, review the booking and create a phone booking. Try an audited pre-start cancellation. The no-show control uses the start plus 15-minute grace and requires explicit non-arrival confirmation. With a future confirmed booking, try a closure for that date in settings and check the conflict. Cancel the affected booking before reapplying the closure.
+4. Run the periodic expiry sweep in a second terminal with the same local configuration. For a one-batch sweep, omit `--watch`. Both forms share the normal branch allocation lock. Stop the process with Ctrl+C.
+
+```powershell
+uv run --frozen --project backend python -m app.modules.reservations.maintenance expire --watch
+```
+
+Contact retention starts from the later of the occupied interval end, including reset, or any terminal action timestamp. After 30 elapsed days, a local operator can explicitly run `uv run --frozen --project backend python -m app.modules.reservations.maintenance scrub-contacts` to remove up to 100 eligible private contact rows per invocation. Future reservations and redacted reservation, allocation and audit history are preserved.

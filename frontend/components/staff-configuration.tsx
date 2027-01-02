@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { BookingPolicyEditor } from "@/components/staff-reservations";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { api, ApiError, mutate, type Identity } from "@/lib/api";
@@ -71,7 +72,7 @@ export function StaffConfiguration({ view }: { view: "menu" | "settings" }) {
     return () => { active = false; };
   }, [attempt, router]);
   const scope = identity?.scopes[0];
-  return <main id="main" className="staff-content"><nav className="staff-nav" aria-label="Staff navigation"><Link href="/staff">Workspace</Link>{scope && ["owner", "manager"].includes(scope.role) && <><Link href="/staff/menu">Menu management</Link><Link href="/staff/settings">Restaurant settings</Link></>}</nav><header className="page-intro"><p className="eyebrow">Juniper Table · Staff configuration</p><h1>{view === "menu" ? "Make the menu yours." : "Set the table."}</h1><p>Configuration only. Reservations, booking policies, payments and live service are future milestones.</p></header>{error && <div role="alert" className="error"><p>{error}</p><button onClick={() => setAttempt(attempt + 1)}>Try access again</button></div>}{!identity && !error && <p role="status">Checking staff access…</p>}{scope && (!["owner", "manager"].includes(scope.role) ? <p role="alert" className="error">Your role cannot edit restaurant configuration.</p> : view === "menu" ? <MenuEditor branch={scope.branch_id} /> : <SettingsEditor branch={scope.branch_id} owner={scope.role === "owner"} />)}</main>;
+  return <main id="main" className="staff-content"><nav className="staff-nav" aria-label="Staff navigation"><Link href="/staff">Workspace</Link>{scope && ["owner", "manager"].includes(scope.role) && <><Link href="/staff/menu">Menu management</Link><Link href="/staff/settings">Restaurant settings</Link></>}</nav><header className="page-intro"><p className="eyebrow">Juniper Table · Staff configuration</p><h1>{view === "menu" ? "Make the menu yours." : "Set the table."}</h1><p>Manage the Juniper Table menu and restaurant settings.</p></header>{error && <div role="alert" className="error"><p>{error}</p><button onClick={() => setAttempt(attempt + 1)}>Try access again</button></div>}{!identity && !error && <p role="status">Checking staff access…</p>}{scope && (!["owner", "manager"].includes(scope.role) ? <p role="alert" className="error">Your role cannot edit restaurant configuration.</p> : view === "menu" ? <MenuEditor branch={scope.branch_id} /> : <><SettingsEditor branch={scope.branch_id} owner={scope.role === "owner"} />{scope.role === "owner" && <BookingPolicyEditor branch={scope.branch_id} />}</>)}</main>;
 }
 
 function MenuEditor({ branch }: { branch: string }) {

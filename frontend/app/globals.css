@@ -145,3 +145,29 @@ dd { margin: .2rem 0; overflow-wrap: anywhere; }
   .workspace h1 { font-size: 2.3rem; }
   .site-footer { flex-direction: column; padding: 1.5rem; gap: .4rem; }
 }
+.booking-content { max-width: 860px; }
+.booking-panel { margin-block: 1rem; }
+.booking-panel > .button, .booking-form + .button { margin-top: 1rem; }
+.booking-form { display: grid; gap: .65rem; max-width: 30rem; margin-block: 1rem; }
+.booking-form input:not([type="checkbox"]), .booking-form select, .booking-form textarea {
+  width: 100%; min-width: 0;
+}
+.booking-form textarea { min-height: 6rem; resize: vertical; font: inherit; padding: .65rem; }
+.booking-check { display: flex; align-items: center; gap: .65rem; }
+.booking-phone {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  min-height: 48px;
+  border: 1px solid #89998b;
+  border-radius: .4rem;
+  background: white;
+}
+.booking-phone > span { padding-inline-start: .9rem; white-space: nowrap; }
+.booking-phone > input { min-height: 46px; border: 0; background: transparent; padding-inline-start: .65rem; }
+.booking-phone:focus-within { outline: 3px solid #aa6316; outline-offset: 4px; }
+.booking-phone > input:focus { outline: none; }
+.booking-check input[type="checkbox"] { min-height: 0; width: 1.2rem; height: 1.2rem; }
+.booking-slots { display: flex; flex-wrap: wrap; gap: .5rem; }
+.booking-list { list-style: none; padding: 0; display: grid; gap: .5rem; }
+.booking-reference { overflow-wrap: anywhere; }
